@@ -1,26 +1,58 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
 
+/* ===== Base color system ===== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Page background (light) */
+  --background: #f9fafb; /* slate-50 */
+  /* Elevated surfaces / cards (light) */
+  --background-light: #ffffff; /* pure white card */
+  /* Subtle dark surface (used mainly in dark mode) */
+  --foreground: #020617; /* slate-950 */
+
+  /* Brand / accent color */
+  --text-primary: #f97316; /* orange-500 */
+  /* Default text color on light */
+  --text-secondary: #0f172a; /* slate-900: đậm, dễ đọc */
+}
+
+/* Dark mode: driven by `.dark` class on <html> */
+.dark {
+  --background: #020617; /* main page background */
+  --background-light: #0b1120; /* cards slightly lighter than page */
+  --foreground: #020617;
+
+  --text-primary: #f97316;
+  --text-secondary: #e5e7eb; /* slate-200 for readable text */
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-light: var(--background-light);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+
+  --font-poppins: var(--font-poppins);
   --font-mono: var(--font-geist-mono);
 }
 
+/* Respect system dark mode if user chưa bật toggle */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not(.dark) {
+    --background: #020617;
+    --background-light: #0b1120;
+    --foreground: #020617;
+    --text-primary: #f97316;
+    --text-secondary: #e5e7eb;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background);
+  color: var(--text-secondary);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
