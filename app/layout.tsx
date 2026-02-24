@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/common/Header";
+import Footer from "@/components/common/Footer";
 
 const poppinsFont = Poppins({
   weight: ['400', '500', '600', '700'],
@@ -25,6 +26,7 @@ export default function RootLayout({
       >
         <Header />
         <main className="mx-auto px-12 py-8">{children}</main>
+        <Footer />
       </body>
     </html>
   );
