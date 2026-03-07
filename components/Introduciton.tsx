@@ -15,8 +15,12 @@ const Introduction = () => {
     }
   };
 
+  const handleOpenCV = () => {
+    window.open("https://levietsinh.github.io/cv/", "_blank", "noopener,noreferrer");
+  };
+
   return (
-    <div className="w-full mt-6">
+    <div id="home" className="w-full mt-6">
       <div className="border border-slate-200 dark:border-slate-800 bg-background-light dark:bg-background p-6 md:p-10 rounded-2xl shadow-lg flex flex-col md:flex-row gap-8 md:gap-12">
         <div className="flex flex-col justify-between p-10">
           <div>
@@ -26,8 +30,9 @@ const Introduction = () => {
               building web applications. Explore my projects and get in touch!
             </p>
           </div>
-          <div>
+          <div className="mt-6 flex flex-wrap gap-3">
             <Button label="Get In Touch" onClick={handleScrollToContact} />
+            <Button label="View my CV" onClick={handleOpenCV} />
           </div>
           <div>
             <p className="text-2xl mb-6 font-bold dark:text-white">

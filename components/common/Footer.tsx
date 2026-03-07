@@ -2,7 +2,6 @@
 "use client";
 
 import Image from "next/image";
-import Button from "./Button";
 
 const Footer = () => {
   const year = new Date().getFullYear();
@@ -114,25 +113,15 @@ const Footer = () => {
             </nav>
           </div>
 
-          {/* Right: call to action */}
-          <div className="space-y-4 md:text-right">
+          {/* Right: call to action (text only to avoid duplicate contact action) */}
+          <div className="space-y-3 md:text-right">
             <p className="text-base font-semibold text-text-primary md:text-lg">
               Let&apos;s build something
             </p>
             <p className="text-sm leading-relaxed text-text-secondary">
-              Interested in working together or have a project in mind?
+              Interested in working together or have a project in mind? Drop me
+              a line in the contact section above.
             </p>
-            <div className="pt-1 md:justify-end md:flex">
-              <Button
-                label="Get in touch"
-                onClick={() => {
-                  const el = document.getElementById("contact");
-                  if (el) {
-                    el.scrollIntoView({ behavior: "smooth", block: "start" });
-                  }
-                }}
-              />
-            </div>
           </div>
         </div>
 
@@ -147,10 +136,12 @@ const Footer = () => {
             onClick={() => {
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="inline-flex items-center gap-1 rounded-full border border-slate-700/80 bg-black/20 px-3 py-1 text-[11px] font-medium text-text-secondary transition-colors hover:border-text-primary hover:text-text-primary"
+            className="inline-flex items-center gap-2 rounded-full border border-slate-700/80 bg-slate-900/60 px-3.5 py-1.5 text-[11px] font-medium text-text-secondary shadow-sm shadow-black/40 transition-colors hover:border-text-primary hover:text-text-primary hover:bg-slate-900 cursor-pointer"
           >
-            <span className="text-xs">↑</span>
-            <span>Top</span>
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-text-primary text-[9px] text-black">
+              ↑
+            </span>
+            <span>Scroll to top</span>
           </button>
         </div>
       </div>
